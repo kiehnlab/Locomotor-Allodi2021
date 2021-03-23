@@ -20,7 +20,6 @@ params = {'font.size': 14,
           'axes.labelweight':'bold',
           'axes.titleweight':'bold',
           'legend.fontsize': 12,
-#          'legend.fontweight': 'bold',
          }
 matplotlib.rcParams.update(params)
 
@@ -56,15 +55,8 @@ for gIdx in range(len(groups)):
         dAng = maxAng-minAng
         dAng[dAng > 120] = 120
 
-        ### Use random subset of steps
-#        idx = np.random.permutation(args.steps)
-#        angles = angles[:,idx,:]
-#        dAng = dAng[:,idx]
-
         ### Use sorted angles
-#        sortIdx = np.argsort(dAng,axis=1)[:,::-1]
         sortIdx = np.argsort(maxAng,axis=1)[:,::-1]
-#        sortIdx = np.argsort(minAng,axis=1)[:,::-1]
 
         angles = np.array([angles[i,sortIdx[i][:args.steps]] for i in range(4)])
         dAng = np.array([dAng[i,sortIdx[i][:args.steps]] for i in range(4)])
@@ -78,7 +70,6 @@ for gIdx in range(len(groups)):
 
 ### Make grid plots
 fig=plt.figure(figsize=(24,12))
-#plt.title("Comparison of limb coordination with nSteps=%d"%args.steps)
 gs = GridSpec(4,7,figure=fig,hspace=0.5,wspace=0.5)
 T=angles.shape[-1]
 df = pd.DataFrame(columns=['tmp'],index=np.arange(10))
@@ -87,7 +78,6 @@ df.to_excel('allLateralData.xlsx')
 for gIdx in range(len(groups)):
     for j in range(len(joints)):
         ax = fig.add_subplot(gs[j,gIdx])
-#        pdb.set_trace()
         nAnim = len(gAngles[group_names[gIdx]])        
                 
         mAng = gAngles[group_names[gIdx]][:,j,:].reshape(-1,T).mean(0)
@@ -109,15 +99,11 @@ for gIdx in range(len(groups)):
             plt.title(group_names[gIdx]+', N=%d'%(nAnim))
         if j == 3:
             plt.xlabel('Normalized cycle')
-#        else:
-#            plt.ylim([30,135])
         plt.ylim([5,185])
 
 for j in range(len(joints)):
     
     boxData = [dAngles[g][j] for g in group_names]
-
-#    pdb.set_trace()
 
 
     mSize = np.max([boxData[i].shape[0] for i in range(len(boxData))])
@@ -133,7 +119,6 @@ for j in range(len(joints)):
     print('Before-CNO vs After-CNO: %.4f' %pval)
     ax = fig.add_subplot(gs[j,-3:])
     plt.boxplot(boxData)
-#    plt.ylim([25,120])
     if j == 0:
         plt.title("Max-min angles averaged over steps and animals")
     if j == 3:
