@@ -13,7 +13,7 @@ We have now corrected this mistake. This correction does not change any of the c
 * Run the following script
 
 ```
-python groupLateral.py --data raw_data_for_lateral_analaysis
+python groupLateral.py --data raw_data_lateral_analysis/
 
 ```
 
