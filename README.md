@@ -2,7 +2,7 @@
 
 ## Erratum (Updated 20/12/2026)
 
-Due to an unfortunate error, the initially published data for all box plots Figure 8 (panels: J, K, P, Q, V, W, AB, AC) were overwritten by the previously simulated placeholder data.
+Due to an unfortunate error, the initially published data for all the box plots in Figure 8 (panels: J, K, P, Q, V, W, AB, AC) were overwritten by previously simulated placeholder data.
 
 We have now corrected this mistake. This correction does not change any of the conclusions in the paper; only the particular statistics of the results are different. To prove the provenance of the results, we now provide the video files tracked using DeepLabCut, corresponding keypoint labels, and the data for the stick figures. The updated script uses these raw data to compute the final data used in the box plots of Figure 8. 
 
