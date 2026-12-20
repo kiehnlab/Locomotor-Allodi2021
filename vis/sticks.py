@@ -7,8 +7,8 @@ from matplotlib.gridspec import GridSpec
 joints = ['hip','knee','ankle','foot']
 colors = ['tab:blue','tab:orange','tab:green','tab:red']
 
-def makeStickFigure(x,y,dist,dur,fName,cyc_angles,peaks,\
-        swing_idx,time_sync,sticks_only,num_steps=10,skip=1):
+def makeStickFigure(x,y,dist,angles,dur,fName,cyc_angles,peaks,\
+        swing_idx,scale,dest,time_sync=False,sticks_only=True,num_steps=10,skip=1):
     plt.clf()
     stance_col = 'tab:grey'
     swing_col = 'tab:red'
@@ -63,7 +63,7 @@ def makeStickFigure(x,y,dist,dur,fName,cyc_angles,peaks,\
 
     if time_sync:
          ### Plot sticks
-        x = x * dist.max(1).reshape(-1,1)/args.scale + t.reshape(-1,1)
+        x = x * dist.max(1).reshape(-1,1)/scale + t.reshape(-1,1)
         x = x - (x[:,[-1]] - t.reshape(-1,1))
         plt.plot(x.T,y.T+0.1,'tab:grey',linewidth=0.25)
         plt.plot(x[swing_idx,:].T,y[swing_idx,:].T+0.1,'tab:red',linewidth=0.25)
@@ -76,7 +76,7 @@ def makeStickFigure(x,y,dist,dur,fName,cyc_angles,peaks,\
         stance_idx = np.delete(np.arange(len(x)),swing_idx)
         y[stance_idx] = y[stance_idx] - y[stance_idx][:,[-1]]
 
-        x = x * dist.max(1).reshape(-1,1)/args.scale
+        x = x * dist.max(1).reshape(-1,1)/scale
         step = 0
         delta=0.05
         for i in range(len(x)):

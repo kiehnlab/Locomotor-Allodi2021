@@ -147,10 +147,11 @@ def lateral_profiler(data_dir,scale,df):
         dAng = dAng.mean(1)
         for i in range(len(joints)):
 #           df[joints[i]+'_ang'][df.Name in fName] = dAng[i]
-            df.at[df.name == fName[9:-4],joints[i]+'_ang'] = dAng[i]
+            df.loc[df.name == fName[9:-4],joints[i]+'_ang'] = dAng[i]
         ### Save cycle_angles
         np.save(dest+fName.replace('.avi','.npy'),cyc_angles)
         makeStickFigure(xval,yval,dist,angles,\
-                meta['dur'],fName,cyc_angles,peaks,swing_idx,scale,dest)
+                meta['dur'],fName,cyc_angles,peaks,swing_idx,scale,dest,\
+                time_sync=False,sticks_only=True)
 
     return df
