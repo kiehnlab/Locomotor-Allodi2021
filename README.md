@@ -49,7 +49,7 @@ raw_data_lateral_analysis/<group>/
 
 Running `main.py` also needs `exiftool` (e.g. `sudo apt install libimage-exiftool-perl`), which `pyexifinfo` calls.
 
-## Overview
+## Overview (From 23/03/2021)
 
 This repository consists of Python source code used for the bulk of treadmill analysis in
 "[“Locomotor deficits in a mouse model of ALS are paralleled by loss of
