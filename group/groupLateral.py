@@ -24,7 +24,7 @@ dAngles = {}
 for gIdx in range(len(groups)):
     g = groups[gIdx]
     print("Processing "+g)
-    files = sorted(glob.glob(args.data+g+'stickFigs/*.npy'))
+    files = sorted(glob.glob(args.data+g+'all_profiles/*.npy'))
     print("Found %d animals"%len(files))
     lAngles = []
     dAngs = []

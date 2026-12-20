@@ -69,7 +69,7 @@ parser.add_argument('--lateral', action='store_true', default=False,
 parser.add_argument('--lateral_cfg', type=str, 
                     default=lat_cfg,help='Path to lateral config file')
 parser.add_argument('--scale', type=int, 
-                    default=2, help='Scaling to control distance bw sticks')
+                    default=5, help='Scaling to control distance bw sticks')
 parser.add_argument('--bottom', action='store_true', default=False,
                     help='Track bottom view videos')
 parser.add_argument('--bottom_cfg', type=str, 

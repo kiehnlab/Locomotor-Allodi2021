@@ -8,13 +8,46 @@ We have now corrected this mistake. This correction does not change any of the c
 
 ### How to reproduce these results
 
-* Download the raw data from this [archive](https://sid.erda.dk/share_redirect/a6cxZ283yy)
-* Extract the zip file
-* Run the following script
+1. Install the requirements: `pip install -r requirements.txt`
+2. Download the raw data from this [archive](https://sid.erda.dk/share_redirect/a6cxZ283yy) and extract the zip file.
+3. Run the statistics for Figure 8:
 
 ```
-python groupLateral.py --data raw_data_lateral_analysis/
+python group/groupLateral.py --data raw_data_lateral_analysis/
 ```
+
+This reads the joint-angle files in `raw_data_lateral_analysis/<group>/all_profiles/*.npy`
+(groups: `WT`, `SOD1`, `Before_CNO`, `After_CNO`), takes the max-min angle of the first 15 step cycles of each animal,
+and writes the data for the box plots to `raw_data_lateral_analysis/lateral_data_<joint>.xlsx`
+(hip, knee, ankle, foot). It also prints the t-tests (WT vs SOD1 and Before vs After CNO).
+
+### Regenerating the inputs of groupLateral.py
+
+If you want to regenerate the joint-angle files (and the stick figures) from the DeepLabCut tracks
+in the raw data, run `main.py` once for each group, and then run `groupLateral.py` as above:
+
+```
+for g in WT SOD1 Before_CNO After_CNO; do
+  python main.py --lateral --compute_stats --scale 5 --data raw_data_lateral_analysis/$g/
+done
+python group/groupLateral.py --data raw_data_lateral_analysis/
+```
+
+`main.py` reads the videos in `<group>/lateral/*.avi` and the tracks in `<group>/labels/*.h5`, and writes
+`<group>/all_profiles/<video>.npy` (angles), `<video>.pdf` (stick figure) and `statistics.csv`
+(overwriting the files that came with the raw data). The `--scale` value (5 here) changes the angles, so keep it as shown.
+
+Raw data layout (`<group>` is each of the four groups):
+
+```
+raw_data_lateral_analysis/<group>/
+  lateral/        videos (.avi)
+  labels/         DeepLabCut tracks (.h5, .pickle)
+  labeled_videos/ videos with the tracked markers drawn on them (optional, not read by the scripts)
+  all_profiles/   joint-angle files (.npy) and stick figures (.pdf); the input of groupLateral.py
+```
+
+Running `main.py` also needs `exiftool` (e.g. `sudo apt install libimage-exiftool-perl`), which `pyexifinfo` calls.
 
 ## Overview
 
