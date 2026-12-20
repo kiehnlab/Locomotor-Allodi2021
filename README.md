@@ -6,6 +6,8 @@ Due to an unfortunate error, the initially published data for all the box plots 
 
 We have now corrected this mistake. This correction does not change any of the conclusions in the paper; only the particular statistics of the results are different. To prove the provenance of the results, we now provide the video files tracked using DeepLabCut, corresponding keypoint labels, and the data for the stick figures. The updated script uses these raw data to compute the final data used in the box plots of Figure 8. 
 
+We are currently in the process of getting the erratum assessed by the journal following their post publication guidelines.
+
 ### How to reproduce these results
 
 1. Install the requirements: `pip install -r requirements.txt`
