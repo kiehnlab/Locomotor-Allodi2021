@@ -50,6 +50,7 @@ raw_data_lateral_analysis/<group>/
 Running `main.py` also needs `exiftool` (e.g. `sudo apt install libimage-exiftool-perl`), which `pyexifinfo` calls.
 
 ---
+---
 
 ## Overview (From 23/03/2021)
 
