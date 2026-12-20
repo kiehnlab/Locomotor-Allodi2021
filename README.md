@@ -9,7 +9,7 @@ We have now corrected this mistake. This correction does not change any of the c
 ### How to reproduce these results
 
 1. Install the requirements: `pip install -r requirements.txt`
-2. Download the raw data from this [archive](https://sid.erda.dk/share_redirect/a6cxZ283yy) and extract the zip file.
+2. Download the raw data from this [archive](https://sid.erda.dk/share_redirect/dQ4FDujlEf) and extract the zip file.
 3. Run the statistics for Figure 8:
 
 ```
