@@ -1,0 +1,20 @@
+# Python packages used by the code in this repository (found from the imports; no versions are pinned).
+# The README names Python 3.7. group/groupLateral.py was run here with Python 3.12, numpy 2.1, pandas 2.2, scipy 1.14 and openpyxl 3.1.
+
+# --- group/groupLateral.py (angle files -> per-joint .xlsx and t-tests) needs only: ---
+numpy
+pandas
+scipy
+openpyxl       # writes the .xlsx files (pandas.to_excel)
+
+# --- lateral/lateral.py, bottom/, vis/, main.py (tracks -> angles, profiles, figures) ---
+tables         # pandas.read_hdf: reads the DeepLabCut .h5 label files
+matplotlib
+seaborn
+statsmodels
+pycircstat
+opencv-python  # cv2, used by vis/makeVideos.py
+pyexifinfo     # video metadata; also needs the exiftool program (e.g. sudo apt install libimage-exiftool-perl)
+
+# --- only for retracking videos (main.py --analyze_video / --label_video) ---
+# deeplabcut
